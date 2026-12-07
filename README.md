@@ -1,6 +1,20 @@
 # 신규 계좌 개설 · 안면인증 UX 프로토타입
 
+**라이브 데모:** https://sayknow.github.io/face-auth-prototype/  
+**카메라 없이 둘러보기:** https://sayknow.github.io/face-auth-prototype/?demo=1
+
 전면 카메라의 얼굴 동작으로 진행하는 비대면 실명확인 흐름입니다. 바닐라 HTML, CSS, JavaScript ES modules로 작성했으며 빌드 과정 없이 정적으로 호스팅할 수 있습니다.
+
+| 안내·동의 | 무작위 안면인증 | 예외 폴백 | 완료 |
+| --- | --- | --- | --- |
+| ![안내](screenshots/02-intro-consent.png) | ![인증](screenshots/03-live-camera.png) | ![폴백](screenshots/06b-fallback-selected.png) | ![완료](screenshots/10-done-demo.png) |
+
+## 무엇을 만들었나
+
+- **실제 전면 카메라 + MediaPipe FaceLandmarker** 로 얼굴 위치·거리·조도·표정을 실시간 판정합니다. 원본 영상은 기기 밖으로 나가지 않습니다.
+- **매 시도 무작위 2~3단계 라이브니스**: 눈 깜빡임·좌/우 회전·미소 중 무작위 조합과 순서로 출제하고, 동작당 10초·3회 누적 실패 시 대체 인증으로 자동 전환합니다.
+- **4단계 흐름**: 안내·생체정보 동의 → 무작위 안면인증 → 예외 폴백(휴대폰 본인확인 / 계좌 1원 인증) → 완료 및 다음 단계(약관·비밀번호) 연결.
+- **기획자 UX 정책 패널**: 화면 우측 상단 `UX 정책`에서 단계별 WHY·HOW·이탈 방지 포인트·보안 편의 균형·측정 지표를 확인합니다.
 
 ## 로컬 실행
 
