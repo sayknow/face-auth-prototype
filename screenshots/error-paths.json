@@ -1,0 +1,20 @@
+{
+  "permission": {
+    "reason": "카메라 권한이 꺼져 있어요",
+    "screen": "fallback"
+  },
+  "unsupported": {
+    "reason": "이 브라우저에서는 카메라를 쓸 수 없어요",
+    "screen": "fallback"
+  },
+  "cameraOn": {
+    "hasStream": true,
+    "tracks": [
+      "live"
+    ]
+  },
+  "cameraOff": {
+    "hasStream": false,
+    "screen": "intro"
+  }
+}

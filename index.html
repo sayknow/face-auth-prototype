@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFFFFF">
+  <meta name="robots" content="noindex,nofollow">
+  <title>안내 · 계좌 개설</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <svg class="symbol-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="i-back" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s7-3.2 7-9.5V5.8L12 3 5 5.8v6.7C5 18.8 12 22 12 22Z"/><path d="m9 12 2 2 4-4"/></symbol>
+      <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 6h3c5 0 7 12 12 12h3m-4-4 4 4-4 4M3 18h3c1.7 0 2.9-1.4 4.1-3.3M14 9.3C15.2 7.4 16.4 6 18 6h3m-4-4 4 4-4 4"/></symbol>
+      <symbol id="i-route" viewBox="0 0 24 24"><path d="M5 20v-6a4 4 0 0 1 4-4h10m-4-4 4 4-4 4M9 10a4 4 0 0 0 4-4V4"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M11 18h2"/></symbol>
+      <symbol id="i-account" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h4"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></symbol>
+      <symbol id="i-camera" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><circle cx="12" cy="12.5" r="3"/></symbol>
+      <symbol id="i-scan" viewBox="0 0 64 64">
+        <path d="M10 23v-7a6 6 0 0 1 6-6h7m18 0h7a6 6 0 0 1 6 6v7m0 18v7a6 6 0 0 1-6 6h-7m-18 0h-7a6 6 0 0 1-6-6v-7"/>
+        <path d="M24 25v3m16-3v3m-8 1-2 7h3m-8 5c4 4 10 4 14 0"/>
+      </symbol>
+      <symbol id="i-blink" viewBox="0 0 64 64"><path d="M10 29s8-12 22-12 22 12 22 12-8 12-22 12-22-12-22-12Z"/><circle cx="32" cy="29" r="5"/><path d="m19 46-3 5m16-3v6m13-8 3 5"/></symbol>
+      <symbol id="i-turn-left" viewBox="0 0 64 64"><path d="M38 15a17 17 0 0 0-15 9l-6 11h8v6a5 5 0 0 0 5 5h9m-8-19h.1m13-4c5 5 5 13 0 18M8 19h12m-12 0 5-5m-5 5 5 5"/></symbol>
+      <symbol id="i-turn-right" viewBox="0 0 64 64"><path d="M26 15a17 17 0 0 1 15 9l6 11h-8v6a5 5 0 0 1-5 5h-9m8-19h.1m-13-4c-5 5-5 13 0 18m36-22H44m12 0-5-5m5 5-5 5"/></symbol>
+      <symbol id="i-smile" viewBox="0 0 64 64"><circle cx="32" cy="32" r="21"/><path d="M23 25v2m18-2v2m-20 8h22c-1 7-6 10-11 10s-10-3-11-10Z"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="badge-row">
+        <span class="badge prototype-badge">UX 프로토타입</span>
+        <span id="demo-badge" class="badge demo-badge" hidden>데모 모드 · 카메라 미사용</span>
+      </div>
+      <div class="app-bar">
+        <button id="back" class="back-button" type="button" aria-label="뒤로가기" disabled><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg></button>
+        <span class="app-title">계좌 개설</span>
+        <button id="open-policy" class="policy-trigger" type="button" aria-haspopup="dialog"><span>UX 정책</span></button>
+      </div>
+      <nav class="stepper" aria-label="계좌 개설 진행 단계">
+        <ol>
+          <li data-step="1" aria-current="step"><span class="step-node"><span>1</span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span>안내</span><span class="sr-only" data-step-status></span></li>
+          <li data-step="2"><span class="step-node"><span>2</span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span>안면인증</span><span class="sr-only" data-step-status></span></li>
+          <li data-step="3"><span class="step-node"><span>3</span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span>대체 인증</span><span class="step-skip" hidden>생략</span><span class="sr-only" data-step-status></span></li>
+          <li data-step="4"><span class="step-node"><span>4</span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span>완료</span><span class="sr-only" data-step-status></span></li>
+        </ol>
+      </nav>
+    </header>
+
+    <main>
+      <section class="screen intro-screen" data-screen="intro" aria-labelledby="intro-title">
+        <div class="screen-content">
+          <div class="intro-hero">
+            <span class="badge identity-badge">비대면 실명확인</span>
+            <div class="scan-emblem"><svg class="icon" aria-hidden="true"><use href="#i-scan"/></svg></div>
+            <h1 id="intro-title" tabindex="-1">처음 만나는 얼굴도,<br>안전하게 확인합니다</h1>
+            <p class="lead">신규 계좌 개설을 위해 얼굴을 확인해요. 사진이 아니라 지금 이 순간의 얼굴인지 무작위 동작으로 확인합니다.</p>
+          </div>
+          <ul class="info-list">
+            <li><span class="info-icon"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span><div><strong>원본 사진은 저장하지 않아요</strong><p>얼굴 특징점(수치)만 대조하고 인증 직후 폐기합니다.</p></div></li>
+            <li><span class="info-icon"><svg class="icon" aria-hidden="true"><use href="#i-shuffle"/></svg></span><div><strong>매번 다른 동작을 요청해요</strong><p>무작위 2~3개 동작으로 사진·영상 재사용을 막습니다.</p></div></li>
+            <li><span class="info-icon"><svg class="icon" aria-hidden="true"><use href="#i-route"/></svg></span><div><strong>실패해도 다른 길이 있어요</strong><p>휴대폰 본인확인이나 1원 인증으로 계속할 수 있습니다.</p></div></li>
+          </ul>
+          <details class="consent-details">
+            <summary>생체정보 수집·이용 동의 안내 전문<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+            <ul>
+              <li>수집 항목은 얼굴 특징점입니다.</li>
+              <li>신규 계좌 개설을 위한 본인확인에 이용합니다.</li>
+              <li>대조 후 즉시 파기하며 얼굴 원본 사진은 저장하지 않습니다.</li>
+              <li>동의를 거부해도 대체 인증으로 계속할 수 있습니다.</li>
+              <li>이 프로토타입에서 생체정보 처리를 외부에 위탁하지 않습니다.</li>
+            </ul>
+          </details>
+          <label class="check-row consent-row"><input id="consent" class="check-input" type="checkbox"><span><strong>[필수]</strong> 생체정보(얼굴 특징점) 수집·이용에 동의합니다</span></label>
+          <div id="resume-row" hidden><button id="resume" class="text-button" type="button">저장한 신청 이어서 하기</button></div>
+        </div>
+        <div class="sticky-actions intro-actions">
+          <button id="start-camera" class="button button-accent" type="button" disabled>카메라 시작하기</button>
+          <p class="security-caption"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>카메라 영상은 기기 안에서만 분석됩니다</p>
+          <button id="start-demo" class="text-button" type="button">카메라 없이 화면 둘러보기 (데모)</button>
+        </div>
+      </section>
+
+      <section class="screen live-screen" data-screen="live" aria-labelledby="live-title" hidden>
+        <div class="screen-content">
+          <div class="live-top"><h2 id="live-title" tabindex="-1">무작위 안면인증</h2><span id="attempt" class="badge attempt-badge">시도 1/3</span></div>
+          <div id="guide-banner" class="guide-banner" role="status"><svg class="icon" aria-hidden="true"><use id="guide-icon" href="#i-info"/></svg><span id="guide-text"></span></div>
+
+          <div id="viewer" class="viewer">
+            <div class="camera-window">
+              <video id="camera-video" playsinline muted autoplay aria-label="전면 카메라 미리보기" hidden></video>
+              <div id="demo-face" class="demo-face" aria-hidden="true" hidden>
+                <svg viewBox="0 0 272 272">
+                  <defs><linearGradient id="demo-halo" x2="0" y2="1"><stop stop-color="#FFE88F"/><stop offset="1" stop-color="#F9D663"/></linearGradient></defs>
+                  <circle cx="136" cy="131" r="83" fill="url(#demo-halo)"/>
+                  <path d="M55 272c4-53 29-73 60-83h42c31 10 56 30 60 83" fill="#304C75"/>
+                  <path d="M114 169h44v28c0 13-10 22-22 22s-22-9-22-22Z" fill="#DFAB76"/>
+                  <ellipse cx="91" cy="133" rx="10" ry="15" fill="#E9B781"/><ellipse cx="181" cy="133" rx="10" ry="15" fill="#E9B781"/>
+                  <path d="M91 111c0-40 21-58 45-58s45 18 45 58v24c0 33-21 54-45 54s-45-21-45-54Z" fill="#F5C791"/>
+                  <path d="M89 124c-5-25-1-48 14-62 15-14 44-18 64-4 20 14 23 45 15 66l-7-18c-17-1-28-9-35-18-11 11-25 18-44 19Z" fill="#142544"/>
+                  <path d="M111 119q6-3 12 0m26 0q6-3 12 0" stroke="#614732" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                  <path d="M117 129v3m38-3v3m-19 1-3 12h4m-12 11q11 10 22 0" stroke="#263653" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                  <path d="M137 219v53" stroke="#56749D" stroke-width="2"/>
+                </svg>
+                <span class="scan-line"></span>
+              </div>
+              <div class="viewer-guides" aria-hidden="true">
+                <span class="guide-circle"></span><span class="crosshair"></span>
+                <span class="corner top-left"></span><span class="corner top-right"></span><span class="corner bottom-left"></span><span class="corner bottom-right"></span>
+              </div>
+              <span id="viewer-caption" class="viewer-caption">실시간 분석 중</span>
+            </div>
+            <svg class="viewer-rings" viewBox="0 0 320 320" aria-hidden="true">
+              <defs><linearGradient id="ring-gradient" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFD02F"/><stop offset=".55" stop-color="#FFD02F"/><stop offset="1" stop-color="#0B1A33"/></linearGradient></defs>
+              <circle class="time-track" cx="160" cy="160" r="157"/>
+              <circle id="time-ring" class="time-ring" cx="160" cy="160" r="157" pathLength="100"/>
+              <circle class="progress-track" cx="160" cy="160" r="146"/>
+              <circle id="progress-ring" class="progress-ring" cx="160" cy="160" r="146" pathLength="100"/>
+            </svg>
+            <span id="timer" class="timer" hidden>10초</span>
+          </div>
+
+          <div class="instruction-card">
+            <span id="live-spinner" class="spinner" aria-hidden="true" hidden></span>
+            <svg id="instruction-icon" class="icon instruction-icon" aria-hidden="true"><use id="instruction-symbol" href="#i-scan"/></svg>
+            <div id="instructions" aria-live="polite" aria-atomic="true"><h3 id="instruction-title">분석 모듈을 준비하고 있어요</h3><p id="instruction-copy">얼굴 인식 모델을 불러오는 중 · 최대 10초</p></div>
+          </div>
+          <ol id="challenge-dots" class="challenge-dots" aria-label="동작 완료 현황"></ol>
+          <div class="live-actions">
+            <button id="restart-live" class="button button-ghost" type="button">다시 시작</button>
+            <button id="simulate-failure" class="button button-dashed" type="button">실패 시뮬레이션</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen fallback-screen" data-screen="fallback" aria-labelledby="fallback-title" hidden>
+        <div class="screen-content">
+          <div class="center-hero">
+            <div class="fallback-emblem"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></div>
+            <h2 id="fallback-title" tabindex="-1">다른 방법으로<br>계속할 수 있어요</h2>
+            <p id="fallback-reason" class="badge reason-badge"></p>
+            <button id="retry-camera" class="text-button retry-camera" type="button" hidden>카메라 다시 시도</button>
+            <p class="lead">지금 환경에서는 얼굴 인증이 어려워요. 아래 방법은 같은 수준의 본인확인을 제공합니다.</p>
+          </div>
+          <fieldset id="fallback-methods" class="method-list">
+            <legend class="sr-only">대체 인증 방법</legend>
+            <label class="method-card">
+              <input class="radio-input" type="radio" name="fallback-method" value="phone">
+              <span class="method-content">
+                <span class="info-icon"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></span>
+                <span><strong>휴대폰 본인확인 <span class="badge recommended-badge">추천</span></strong><span class="method-caption">통신사 인증으로 30초</span></span>
+              </span>
+              <span class="method-points"><span>문자 인증번호 6자리</span><span>통신사 가입 정보와 대조</span></span>
+            </label>
+            <label class="method-card">
+              <input class="radio-input" type="radio" name="fallback-method" value="account1won">
+              <span class="method-content">
+                <span class="info-icon"><svg class="icon" aria-hidden="true"><use href="#i-account"/></svg></span>
+                <span><strong>계좌 1원 인증</strong><span class="method-caption">보유 계좌로 약 1분</span></span>
+              </span>
+              <span class="method-points"><span>입금자명에 숫자 4자리 입력</span><span>1원은 인증 후 환급</span></span>
+            </label>
+            <div id="method-panel" class="method-panel" hidden>
+              <div id="method-ready">
+                <ol id="method-steps" class="method-steps"></ol>
+                <p id="method-duration" class="method-duration"></p>
+                <button id="start-method" class="button button-navy" type="button"></button>
+              </div>
+              <div id="method-progress" class="method-feedback" role="status" hidden><span class="spinner" aria-hidden="true"></span><strong>인증 정보를 확인하고 있어요</strong></div>
+              <div id="method-success" hidden>
+                <div class="method-feedback" role="status"><span class="small-success"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><strong>인증되었어요</strong></div>
+                <button id="continue-method" class="button button-navy" type="button">계속하기</button>
+              </div>
+            </div>
+          </fieldset>
+          <div class="fallback-actions">
+            <button id="save-later" class="button button-ghost" type="button" aria-haspopup="dialog">나중에 하기</button>
+            <button id="fallback-demo" class="text-button" type="button">카메라 없이 둘러보기</button>
+          </div>
+          <p class="policy-note">실패를 고객의 잘못으로 만들지 않기 — 원인 설명 + 즉시 대안 + 저장</p>
+        </div>
+      </section>
+
+      <section class="screen done-screen" data-screen="done" aria-labelledby="done-title" hidden>
+        <div class="screen-content">
+          <div class="center-hero">
+            <div class="done-emblem"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></div>
+            <h2 id="done-title" tabindex="-1">본인확인이 완료되었어요</h2>
+            <p class="lead">이제 계좌 개설의 마지막 단계만 남았어요.</p>
+          </div>
+          <dl class="summary-card">
+            <div><dt>인증 방식</dt><dd id="result-method"></dd></div>
+            <div><dt>소요 시간</dt><dd id="result-time"></dd></div>
+            <div><dt>통과한 동작</dt><dd id="result-challenges" class="result-challenges"></dd></div>
+            <div><dt>재시도</dt><dd id="result-retries"></dd></div>
+          </dl>
+          <div class="privacy-note"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><p id="privacy-copy">얼굴 원본 사진은 저장되지 않았어요. 대조에 사용한 특징점은 인증 직후 폐기됩니다.</p></div>
+        </div>
+        <div class="sticky-actions">
+          <button id="go-next" class="button button-navy" type="button">약관 동의 및 비밀번호 설정</button>
+          <button id="start-over" class="button button-ghost" type="button">처음부터 다시 보기</button>
+        </div>
+      </section>
+
+      <section class="screen next-screen" data-screen="next" aria-labelledby="next-title" hidden>
+        <div class="screen-content">
+          <h2 id="next-title" tabindex="-1">약관 동의 및<br>비밀번호 설정</h2>
+          <form id="next-form" autocomplete="off">
+            <fieldset class="terms-list">
+              <legend class="sr-only">약관 동의</legend>
+              <label class="check-row"><input class="check-input" type="checkbox"><span><strong>[필수]</strong> 예금거래 기본약관</span></label>
+              <label class="check-row"><input class="check-input" type="checkbox"><span><strong>[필수]</strong> 전자금융거래 이용약관</span></label>
+              <label class="check-row"><input class="check-input" type="checkbox"><span>[선택] 마케팅 정보 수신</span></label>
+            </fieldset>
+            <label for="pin" class="pin-label">간편비밀번호 6자리</label>
+            <div class="pin-entry">
+              <div id="pin-slots" class="pin-slots" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+              <input id="pin" type="password" inputmode="numeric" autocomplete="off" spellcheck="false">
+            </div>
+            <p class="demo-caption">* 이 화면은 UX 시연용이며 실제 금융 거래가 발생하지 않습니다.</p>
+          </form>
+        </div>
+        <div class="sticky-actions">
+          <button class="button button-navy" type="submit" form="next-form">계좌 개설 신청</button>
+          <p id="prototype-end" class="security-caption" role="status" hidden>프로토타입은 여기까지입니다</p>
+        </div>
+      </section>
+    </main>
+    <div id="toast" class="toast" role="status" hidden>완료</div>
+  </div>
+
+  <dialog id="policy-dialog" class="dialog" aria-modal="true" aria-labelledby="policy-title">
+    <div class="sheet">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="sheet-body">
+        <header class="sheet-header"><h2 id="policy-title">이 화면의 설계 의도</h2><p>기획자·면접관용 패널</p></header>
+        <div id="policy-tabs" class="sheet-chips" role="group" aria-label="정책 단계"></div>
+        <div id="policy-content"></div>
+        <div class="scene-nav"><h3>장면 바로가기</h3><div id="scene-buttons" class="sheet-chips"></div></div>
+      </div>
+      <div class="sheet-footer"><button id="close-policy" class="button button-navy" type="button">닫기</button></div>
+    </div>
+  </dialog>
+
+  <dialog id="save-dialog" class="dialog" aria-modal="true" aria-labelledby="save-title" aria-describedby="save-description">
+    <div class="sheet">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="sheet-body">
+        <header class="sheet-header"><h2 id="save-title">나중에 하기</h2><p id="save-description">신청서는 24시간 동안 저장돼요. 그 안에 다시 인증하면 이어서 진행됩니다.</p></header>
+      </div>
+      <div class="sheet-footer"><button id="confirm-save" class="button button-navy" type="button">확인</button></div>
+    </div>
+  </dialog>
+</body>
+</html>
