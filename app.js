@@ -39,7 +39,7 @@ const alternatives = {
 };
 const DRAFT_KEY = 'account-opening-ux-draft';
 const DAY = 24 * 60 * 60 * 1000;
-const MODEL_TIMEOUT = 12_000;
+const MODEL_TIMEOUT = 20_000;
 const state = {
   screen: 'intro', consent: false, demo: false, attempt: 1, failures: 0, timeouts: 0, retries: 0,
   challenges: [], current: 0, startedAt: 0, finishedAt: 0, method: 'face', faceFailed: false,
@@ -434,7 +434,7 @@ async function initializeAnalysis(session, cameraRequest) {
 
   setPhase(session, 'init');
   setGuide('initializing');
-  setInstruction('분석 모듈을 준비하고 있어요', '얼굴 인식 모델을 불러오는 중 · 최대 10초', 'i-scan', true);
+  setInstruction('분석 모듈을 준비하고 있어요', '얼굴 인식 모델을 불러오는 중 · 처음에는 조금 걸릴 수 있어요', 'i-scan', true);
   session.modelTimer = window.setTimeout(() => liveError(session, 'network'), MODEL_TIMEOUT);
   try {
     const detector = await loadFaceDetector(signal);
